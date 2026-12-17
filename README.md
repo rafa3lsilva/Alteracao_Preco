@@ -1,47 +1,49 @@
-# 🏷️ Gerador de Relatório de Alteração de Preços
+# Gerador de Relatório de Alteração de Preços (100% Web)
 
-Aplicação web desenvolvida com **Streamlit** e **ReportLab** para processamento, filtragem inteligente por turnos (manhã/tarde) e geração de relatórios de alteração de preços em formato PDF a partir de planilhas exportadas do **Varejofácil**.
+Aplicação web construída com **Streamlit**, **ReportLab** e **Google Sheets** para processar exportações do **Varejofácil** (`.csv` ou `.xlsx`), controlar lotes contínuos de alterações ao longo do dia e gerar relatórios em PDF otimizados para conferência física de gôndola.
 
----
+## Principais Recursos
 
-## 🚀 Como Executar Localmente
+- **Detecção automática de ofertas:** lê `Venda Atual` e `Oferta Atual`, destaca o preço vigente com selo `[OFERTA]` no PDF e identifica entrada ou saída de promoção entre lotes.
+- **Lotes contínuos na nuvem:** gere 1º, 2º, 3º ou quantos lotes precisar no dia imprimindo apenas as novidades, com trava anti-duplicidade, reimpressão de lotes anteriores na barra lateral e botão para desfazer o último lote.
+- **Filtros interativos e transparência:** filtre por seção, busque por código/descrição, desmarque itens pontuais antes de imprimir, visualize exatamente o que foi descartado automaticamente (Hortifrúti, Açougue, Frigorífico e `R$ 0,00`) e gerencie as palavras-chave ignoradas pela própria interface.
+- **PDF de prancheta:** coluna `CONF.` (`[ ]`) para marcação à caneta, opção de quebrar página por seção e rodapé no horário de Brasília (`America/Sao_Paulo`).
 
-1. Clone o repositório:
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd Alteracao_Preco
+## Arquitetura do Projeto
+
+```text
+├── app.py                   # Interface Web Streamlit
+├── .streamlit/config.toml   # Tema nativo de alto contraste
+├── src/
+│   ├── timezone.py          # Fuso horário oficial America/Sao_Paulo
+│   ├── models.py            # Entidades tipadas e regra de Oferta
+│   ├── parsers.py           # Extratores CSV e XLSX (Varejofácil)
+│   ├── filters.py           # Motor de lotes incrementais e filtros
+│   ├── cloud_storage.py     # Persistência Google Sheets com cache
+│   └── pdf_generator.py     # Layout A4 ReportLab com check físico
+└── tests/                   # Suíte automatizada (pytest + AppTest)
 ```
 
-2. Crie e ative o ambiente virtual:
-```bash
+## Publicação no Streamlit Community Cloud
+
+1. Suba o repositório para o **GitHub** e conecte-o em [share.streamlit.io](https://share.streamlit.io).
+2. Defina o arquivo principal como **`app.py`**.
+3. Configure as credenciais da conta de serviço Google na seção **Settings → Secrets** (`[connections.gsheets]`).
+4. Clique em **Deploy**. As abas `lotes_itens` e `configuracoes` são criadas automaticamente na planilha conectada.
+
+## Execução para Desenvolvimento e Testes
+
+```powershell
 python -m venv .venv
-# No Windows:
-.venv\Scripts\activate
-# No Linux/Mac:
-source .venv/bin/activate
-```
-
-3. Instale as dependências:
-```bash
+.\.venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-4. Execute o aplicativo:
-```bash
 streamlit run app.py
 ```
 
----
+Para executar a suíte de testes automatizados:
 
-## 📋 Como Publicar no Streamlit Community Cloud
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/ -v
+```
 
-1. Suba o projeto para um repositório no **GitHub**.
-2. Acesse [share.streamlit.io](https://share.streamlit.io).
-3. Conecte sua conta do GitHub e selecione o repositório.
-4. Defina o arquivo principal como: **`app.py`**.
-5. Clique em **Deploy**!
-
----
-
-## 📖 Documentação e Manual Operacional
-Consulte o arquivo [TUTORIAL_SISTEMA.md](TUTORIAL_SISTEMA.md) para o passo a passo completo de exportação no Varejofácil e uso do sistema.
+Consulte o manual operacional completo em [TUTORIAL_SISTEMA.md](TUTORIAL_SISTEMA.md).

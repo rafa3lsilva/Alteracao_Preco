@@ -1,91 +1,59 @@
-# 📖 Manual Operacional: Exportação no Varejofácil e Geração de Relatórios
+# Manual Operacional Web — Alteração de Preços (Varejofácil)
 
-Este manual orienta o passo a passo para **exportar a planilha correta no Varejofácil** e **gerar os relatórios em PDF formatados** para conferência e troca de etiquetas na loja.
-
----
-
-## PARTE 1: Como Exportar a Planilha no Varejofácil
-
-### 📍 Caminho no Sistema
-Acesse o menu:
-`Home` ➔ `Venda` ➔ `Relatórios preço` (Tela: **Listagem de preços**)
+Este manual descreve como exportar a listagem no **Varejofácil** e operar o painel Web para conferência e troca de etiquetas na loja.
 
 ---
 
-### ⚙️ Configuração dos Filtros e Opções
+## Parte 1: Como Exportar no Varejofácil
 
-Preencha os campos exatamente como indicado abaixo:
+1. Acesse o menu: **`Home` → `Venda` → `Relatórios preço`** (*Listagem de preços*).
+2. Preencha os filtros obrigatórios:
 
-| Campo / Opção | Configuração Obrigatória | Observação |
+| Campo | Configuração | Observação |
 | :--- | :--- | :--- |
-| **1. Loja\*** | `1 - SUPERMERCADO JEAN LTDA` | Sua loja |
-| **2. Origem** | `REAJUSTE INDIVIDUAL` e `NOTA FISCAL` | Origens de alteração |
-| **3. Tipo\*** | 🔘 **Produtos com Preços Alterados** | ⚠️ **OBRIGATÓRIO**: Filtra apenas os itens com alteração |
-| **4. Período Inicial / Final\*** | `Data de Hoje` (ex: 14/09/2026) | Data da conferência |
-| **5. Formato\*** | 🔘 **Analítico** *(ou Sintético em CSV)* | Use CSV para obter **descrições completas** |
-| **6. Quebra\*** | 🔘 **Seção** | ⚠️ **OBRIGATÓRIO**: Agrupa por departamentos |
-| **7. Preços** | 🔘 **Varejo** | Preço de gôndola |
-| **8. Ordem / Direção** | 🔘 **Descrição** / 🔘 **Ascendente** | Ordem alfabética dos itens |
-| **9. Exibir** | ☑️ Em Linha &nbsp; ☑️ Fora de Linha<br>☑️ Com Preço &nbsp; ☑️ Sem Preço | Deixar todas as caixas marcadas |
-| **10. Seção** | *(Sem Hortifrúti / Açougue)* | O sistema filtra Hortifrúti, Açougue e itens zerados automaticamente |
+| **Loja** | `1 - SUPERMERCADO JEAN LTDA` | Sua loja |
+| **Origem** | `REAJUSTE INDIVIDUAL` e `NOTA FISCAL` | Origens de alteração |
+| **Tipo** | **Produtos com Preços Alterados** | Obrigatório |
+| **Período Inicial / Final** | Data de hoje | Data da conferência |
+| **Formato** | **Analítico** *(ou CSV)* | Prefira **CSV** para descrições completas sem cortes |
+| **Quebra** | **Seção** | Obrigatório |
+| **Preços** | **Varejo** | Preço de gôndola |
+| **Ordem / Direção** | **Descrição** / **Ascendente** | Ordem alfabética |
+| **Exibir** | Em Linha, Fora de Linha, Com Preço, Sem Preço | Todas marcadas |
+
+3. Clique em **`Exportar`** no canto superior direito e salve em **`.csv`** (recomendado) ou **`.xlsx`**.
 
 ---
 
-### 💾 Exportando o Arquivo
-1. No canto superior direito da tela do Varejofácil, clique no botão **`Exportar`**.
-2. Salve o arquivo em formato **CSV (`.csv`)** *(Recomendado para nomes completos dos produtos)* ou **Excel (`.xlsx`)** na sua máquina.
+## Parte 2: Rotina Diária no Painel Web
+
+### 1. Envio do arquivo e conferência rápida
+1. Abra o link do painel Web no navegador e envie o arquivo `.csv` ou `.xlsx`.
+2. O painel exibe imediatamente 4 indicadores: **Prontos para imprimir**, **Em oferta no lote**, **Já impressos hoje** e **Descartados automaticamente**.
+3. Caso queira conferir o que foi filtrado automaticamente (Hortifrúti, Açougue, Frigorífico e itens com preço `R$ 0,00`), abra o bloco **Transparência dos filtros automáticos**.
+
+### 2. Lotes contínuos ao longo do dia (1º, 2º, 3º lote...)
+- **Modo padrão (`Próximo lote — apenas inéditos`):**
+  - No **1º lote**, gera todas as alterações válidas do arquivo e salva a base na nuvem (Google Sheets) ao clicar em **Baixar PDF**.
+  - Nas próximas exportações do dia (**2º lote, 3º lote...**), o sistema compara automaticamente com todos os lotes ativos de hoje e mantém **apenas as novidades**, incluindo produtos que **entraram ou saíram de oferta**.
+- **Modo consulta (`Consolidado do dia`):** gera o relatório completo do arquivo sem gravar um novo lote na nuvem.
+
+### 3. Filtros interativos e impressão parcial
+- **Filtrar seções:** você pode selecionar apenas parte das seções (por exemplo, imprimir *Perfumaria* e *Limpeza* agora). Somente os itens impressos entram no lote atual; as demais seções permanecem pendentes para o próximo lote.
+- **Desmarcar itens pontuais:** use a coluna **Imprimir** na tabela para retirar qualquer item com erro de cadastro antes de baixar o PDF.
+- **Quebrar página por seção:** ative a opção para iniciar cada setor em uma nova folha A4 quando for distribuir as listas entre diferentes repositores.
+
+### 4. Reimpressão, desfazer último lote e regras de seções
+Na barra lateral (**Memória e lotes**):
+- **Reimprimir PDF:** cada lote salvo hoje possui seu próprio botão de reimpressão direta pela nuvem (mesmo em outro computador).
+- **Desfazer último lote:** cancela apenas o lote mais recente (com diálogo de confirmação) e devolve os itens dele para a fila de pendentes.
+- **Resetar memória do dia:** cancela todos os lotes ativos da data selecionada sem apagar o histórico de outros dias.
+- **Seções ignoradas:** permite adicionar ou remover palavras-chave filtradas automaticamente pela própria tela Web.
 
 ---
 
-## PARTE 2: Como Gerar o Relatório (Opção 1 - Painel Web Streamlit)
+## Parte 3: Leitura do PDF na Gôndola
 
-A interface web permite carregar o arquivo CSV/XLSX diretamente pelo navegador, ver o resumo em tempo real e baixar o PDF pronto.
-
-### 1. Abrir a Interface
-- Dê dois cliques no arquivo: **`INICIAR_PAINEL_WEB.bat`**.
-- O navegador abrirá automaticamente a tela do gerador.
-
-### 2. Rotina da Manhã (1º Relatório)
-1. Exporte o CSV/XLSX no Varejofácil por volta das **12h / 13h**.
-2. No painel web, **arraste ou selecione o arquivo exportado**.
-3. Selecione a opção: **`🌅 1º Relatório (Manhã / Salva Base)`**.
-4. Clique em **`📥 Baixar Relatório em PDF`**.
-5. *O sistema salvará no banco de dados (Google Sheets / Memória) os itens gerados pela manhã.*
-
-### 3. Rotina da Tarde (2º Relatório - Apenas Novidades)
-1. Exporte novamente o CSV atualizado no Varejofácil no fim da tarde (**17h / 18h**).
-2. Arraste o novo arquivo para o painel web.
-3. Selecione a opção: **`🌇 2º Relatório (Tarde / Apenas Novos)`**.
-4. O sistema compara cada produto diretamente com o banco de dados da manhã:
-   - Se houver novos itens alterados, exibirá a quantidade e liberará o botão **`📥 Baixar Relatório em PDF`** (apenas com as novidades da tarde).
-   - Se nenhuma alteração nova foi feita, exibirá um aviso amigável: *"Nenhuma nova alteração encontrada para a tarde!"*.
-
-### 4. Relatório Consolidado (Opcional)
-- Para gerar um PDF com todas as alterações do dia completo em um único documento, selecione **`📋 Consolidado (Todos os Itens do Dia)`**.
-
-### 5. Reset da Memória
-- Na barra lateral esquerda do painel, há o botão **`🗑️ Resetar Memória de Hoje`** caso queira reiniciar os registros do dia.
-
----
-
-## PARTE 3: Como Gerar Pelos Atalhos Rápidos (`.bat`)
-
-Se preferir não usar o navegador, você também pode usar os atalhos rápidos diretamente na pasta:
-
-1. Salve a planilha exportada na pasta com o nome **`ALTERACAO_PRECO.xlsx`**.
-2. Dê dois cliques no executável desejado:
-   - **`1_PRIMEIRO_RELATORIO.bat`**: Gera o PDF da manhã (`1_RELATORIO_PRECOS.pdf`) e salva a base.
-   - **`2_SEGUNDO_RELATORIO.bat`**: Compara com a base e gera apenas as novidades da tarde (`2_RELATORIO_PRECOS_NOVOS.pdf`).
-   - **`3_RELATORIO_COMPLETO.bat`**: Gera todas as alterações do dia (`RELATORIO_ALTERACAO_PRECO.pdf`).
-   - **`4_RESETAR_HISTORICO.bat`**: Zera o histórico do dia.
-
----
-
-## 💡 Dúvidas Frequentes
-
-### Por que o 2º relatório da tarde não repete os produtos da manhã?
-O sistema possui uma memória diária (`.historico_alteracoes.json`). Ao gerar o 1º relatório, ele registra o código de barras, preço e hora de cada produto. Na exportação da tarde, ele lê a nova planilha e descarta tudo o que já foi impresso pela manhã, mantendo apenas itens novos ou que sofreram reajuste posterior.
-
-### E se eu esquecer e exportar no modo Sintético ou com Hortifrúti?
-- **Modo Sintético**: O sistema exibirá um alerta avisando que o formato recomendado é o *Analítico*.
-- **Hortifrúti**: O sistema detecta e descarta automaticamente qualquer produto ou seção de Hortifrúti, garantindo que o PDF saia apenas com os setores do supermercado.
+- **Coluna `CONF.` (`[ ]`):** quadradinho para o conferente ticar à caneta cada etiqueta verificada.
+- **Preço Normal:** exibe apenas o preço vigente de gôndola para evitar confusão com valores antigos.
+- **Preço em Oferta:** exibe o preço promocional destacado com a tag **`[OFERTA]`** e a referência `Normal: R$ ...` logo abaixo.
